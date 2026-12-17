@@ -1,0 +1,12 @@
+# Copy required Dockerfiles
+# cp ../1_12/Dockerfile Dockerfile.frontend 
+# cp ../1_13/Dockerfile Dockerfile.backend
+
+# docker build -t frontend -f Dockerfile.frontend ..
+# docker build -t backend -f Dockerfile.backend ..
+
+docker build -t frontend -f Dockerfile.frontend ..
+docker build -t backend -f Dockerfile.backend ..
+
+docker run -d -p 5001:5001 --name frontend frontend
+docker run -d -p 8080:8080 --name backend backend

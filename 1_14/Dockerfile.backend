@@ -1,1 +1,15 @@
-# use here COPY 1_13 .
+FROM golang:1.16
+
+WORKDIR /app
+
+COPY 1_13/go.mod 1_13/go.sum ./
+RUN go mod download
+
+COPY 1_13 .
+RUN go build -o server
+
+ENV REQUEST_ORIGIN=http://localhost:5001
+
+EXPOSE 8080
+
+CMD ["./server"]
